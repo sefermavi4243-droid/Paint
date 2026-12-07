@@ -208,7 +208,39 @@ namespace uygulama
                 button1_Click(this, EventArgs.Empty);
                 return true;
             }
+            if (keyData == (Keys.Control | Keys.O))
+            {
+                OpenImage();
+                return true;
+            }
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        void OpenImage()
+        {
+            using var ofd = new OpenFileDialog();
+            ofd.Filter = "Resimler (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
+            if (ofd.ShowDialog() != DialogResult.OK) return;
+
+            try
+            {
+                // Read through a stream so the file is not locked after loading.
+                using var fs = File.OpenRead(ofd.FileName);
+                using var img = Image.FromStream(fs);
+
+                float scale = Math.Min(1f, Math.Min((float)bm.Width / img.Width, (float)bm.Height / img.Height));
+                int w = (int)(img.Width * scale);
+                int h = (int)(img.Height * scale);
+
+                SaveUndo();
+                g.Clear(Color.White);
+                g.DrawImage(img, 0, 0, w, h);
+                pic.Refresh();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Resim açılamadı: " + ex.Message, "Paint", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void color_Click(object sender, EventArgs e)
