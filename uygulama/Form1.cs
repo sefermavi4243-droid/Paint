@@ -88,12 +88,12 @@ namespace uygulama
             sY = y - cY;
             if (index == 3)
             {
-                g.DrawEllipse(p, cX, cY, sX, sY);
+                g.DrawEllipse(p, ShapeRect());
 
             }
             if (index == 4)
             {
-                g.DrawRectangle(p, cX, cY, sX, sY);
+                g.DrawRectangle(p, ShapeRect());
 
             }
             if (index == 5)
@@ -101,6 +101,11 @@ namespace uygulama
                 g.DrawLine(p, cX, cY, x, y);
 
             }
+        }
+
+        Rectangle ShapeRect()
+        {
+            return new Rectangle(Math.Min(cX, x), Math.Min(cY, y), Math.Abs(x - cX), Math.Abs(y - cY));
         }
 
         private void btn_pencil_Click(object sender, EventArgs e)
@@ -137,12 +142,12 @@ namespace uygulama
             {
                 if (index == 3)
                 {
-                    g.DrawEllipse(p, cX, cY, sX, sY);
+                    g.DrawEllipse(p, ShapeRect());
 
                 }
                 if (index == 4)
                 {
-                    g.DrawRectangle(p, cX, cY, sX, sY);
+                    g.DrawRectangle(p, ShapeRect());
 
                 }
                 if (index == 5)
