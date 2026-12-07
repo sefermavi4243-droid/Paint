@@ -1,5 +1,6 @@
 # Paint
-n![Build](https://github.com/sefermavi4243-droid/Paint/actions/workflows/build.yml/badge.svg)
+
+![Build](https://github.com/sefermavi4243-droid/Paint/actions/workflows/build.yml/badge.svg)
 
 C# ve Windows Forms (.NET 8) ile yazılmış basit bir çizim uygulaması.
 
