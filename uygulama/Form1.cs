@@ -236,6 +236,7 @@ namespace uygulama
             {
                 Point point = set_point(pic, e.Location);
                 Fill(bm, point.X, point.Y, new_color);
+                pic.Refresh();
             }
         }
 
