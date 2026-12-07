@@ -201,6 +201,11 @@ namespace uygulama
                 Undo();
                 return true;
             }
+            if (keyData == (Keys.Control | Keys.S))
+            {
+                button1_Click(this, EventArgs.Empty);
+                return true;
+            }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
