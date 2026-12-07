@@ -162,9 +162,10 @@ namespace uygulama
 
         private void color_Click(object sender, EventArgs e)
         {
-            cd.ShowDialog();
+            if (cd.ShowDialog() != DialogResult.OK) return;
             pic_color.BackColor = cd.Color;
             p.Color = cd.Color;
+            new_color = cd.Color;
         }
         static Point set_point(PictureBox pb, Point pt)
         {
