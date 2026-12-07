@@ -306,18 +306,24 @@ namespace uygulama
             btm.Save(sfd.FileName, format);
         }
 
+        void SetWidth(int width)
+        {
+            p.Width = width;
+            erase.Width = width * 4;
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
-            p.Width = 12;
+            SetWidth(12);
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            p.Width = 3;
+            SetWidth(3);
         }
         private void button3_Click(object sender, EventArgs e)
         {
-            p.Width = 6;
+            SetWidth(6);
         }
     }
 }
