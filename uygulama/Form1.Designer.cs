@@ -277,7 +277,7 @@
             Controls.Add(pic);
             Controls.Add(panel1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Paint";
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)color_picker).EndInit();
             ((System.ComponentModel.ISupportInitialize)pic).EndInit();
