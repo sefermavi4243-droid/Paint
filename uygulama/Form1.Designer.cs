@@ -254,6 +254,7 @@
             button3.Size = new Size(58, 17);
             button3.TabIndex = 12;
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // button4
             // 
