@@ -1,15 +1,24 @@
 # Paint
+n![Build](https://github.com/sefermavi4243-droid/Paint/actions/workflows/build.yml/badge.svg)
 
 C# ve Windows Forms (.NET 8) ile yazılmış basit bir çizim uygulaması.
 
 ## Özellikler
 
-- Serbest çizim (kalem)
-- Silgi
-- Renk seçimi
-- Elips, dikdörtgen ve çizgi çizimi
+- Serbest çizim (kalem), 3 farklı kalınlık
+- Kalem kalınlığıyla büyüyen silgi
+- Renk paleti ve renk seçme penceresi
+- Elips, dikdörtgen ve çizgi çizimi (her yöne)
 - Boya kovası ile alan doldurma
-- Çizimi JPEG olarak kaydetme
+- Geri alma (son 20 adım)
+- Çizimi PNG, JPEG veya BMP olarak kaydetme
+
+## Kısayollar
+
+| Tuş | İşlev |
+| --- | --- |
+| Ctrl+Z | Geri al |
+| Ctrl+S | Kaydet |
 
 ## Çalıştırma
 
