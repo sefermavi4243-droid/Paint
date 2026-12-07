@@ -15,8 +15,66 @@ namespace uygulama
             pic.Image = bm;
             p.StartCap = p.EndCap = System.Drawing.Drawing2D.LineCap.Round;
             erase.StartCap = erase.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+            AddToolButton("Yazı", 86, ToolText);
             AddToolButton("Renk\nal", 136, ToolEyedropper);
 
+        }
+
+        TextBox? activeText;
+
+        void StartText(Point location)
+        {
+            CommitText();
+            var tb = new TextBox
+            {
+                Location = location,
+                Width = 250,
+                BorderStyle = BorderStyle.FixedSingle,
+                ForeColor = p.Color,
+                Font = new Font(Font.FontFamily, 10f + p.Width * 2f)
+            };
+            tb.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    CommitText();
+                }
+                else if (e.KeyCode == Keys.Escape)
+                {
+                    e.SuppressKeyPress = true;
+                    CancelText();
+                }
+            };
+            tb.LostFocus += (s, e) => CommitText();
+            pic.Controls.Add(tb);
+            tb.Focus();
+            activeText = tb;
+        }
+
+        void CommitText()
+        {
+            if (activeText == null) return;
+            TextBox tb = activeText;
+            activeText = null;
+            if (tb.Text.Length > 0)
+            {
+                SaveUndo();
+                using var brush = new SolidBrush(tb.ForeColor);
+                g.DrawString(tb.Text, tb.Font, brush, set_point(pic, tb.Location));
+            }
+            pic.Controls.Remove(tb);
+            tb.Dispose();
+            pic.Refresh();
+        }
+
+        void CancelText()
+        {
+            if (activeText == null) return;
+            TextBox tb = activeText;
+            activeText = null;
+            pic.Controls.Remove(tb);
+            tb.Dispose();
         }
 
         const int ToolText = 8;
@@ -337,6 +395,10 @@ namespace uygulama
                 Fill(bm, point.X, point.Y, new_color);
                 pic.Refresh();
             }
+            if (index == ToolText)
+            {
+                StartText(e.Location);
+            }
             if (index == ToolEyedropper)
             {
                 Point point = set_point(pic, e.Location);
@@ -355,6 +417,7 @@ namespace uygulama
 
         private void button1_Click(object sender, EventArgs e)
         {
+            CommitText();
             using var sfd = new SaveFileDialog();
             sfd.Filter = "PNG (*.png)|*.png|JPEG (*.jpg)|*.jpg|Bitmap (*.bmp)|*.bmp";
             sfd.FileName = "cizim.png";
