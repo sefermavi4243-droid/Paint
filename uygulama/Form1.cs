@@ -13,6 +13,8 @@ namespace uygulama
             g = Graphics.FromImage(bm);
             g.Clear(Color.White);
             pic.Image = bm;
+            p.StartCap = p.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+            erase.StartCap = erase.EndCap = System.Drawing.Drawing2D.LineCap.Round;
 
         }
 
