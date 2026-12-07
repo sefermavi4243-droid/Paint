@@ -31,7 +31,7 @@ namespace uygulama
         int x, y, sY, sX, cX, cY;
         int index;
         ColorDialog cd = new ColorDialog();
-        Color new_color;
+        Color new_color = Color.Black;
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
