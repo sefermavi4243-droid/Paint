@@ -15,7 +15,28 @@ namespace uygulama
             pic.Image = bm;
             p.StartCap = p.EndCap = System.Drawing.Drawing2D.LineCap.Round;
             erase.StartCap = erase.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+            AddToolButton("Renk\nal", 136, ToolEyedropper);
 
+        }
+
+        const int ToolText = 8;
+        const int ToolEyedropper = 9;
+
+        void AddToolButton(string text, int left, int tool)
+        {
+            var btn = new Button
+            {
+                Text = text,
+                Location = new Point(left, 22),
+                Size = new Size(46, 53),
+                FlatStyle = FlatStyle.Flat,
+                ForeColor = Color.White,
+                Font = new Font(Font.FontFamily, 8f)
+            };
+            btn.FlatAppearance.MouseDownBackColor = Color.Maroon;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 0, 0);
+            btn.Click += (s, e) => index = tool;
+            panel1.Controls.Add(btn);
         }
 
 
@@ -47,7 +68,7 @@ namespace uygulama
 
         private void pic_MouseDown(object sender, MouseEventArgs e)
         {
-            if (index > 0) SaveUndo();
+            if (index > 0 && index < ToolText) SaveUndo();
             paint = true;
             py = e.Location;
             cX = e.X;
@@ -315,6 +336,15 @@ namespace uygulama
                 Point point = set_point(pic, e.Location);
                 Fill(bm, point.X, point.Y, new_color);
                 pic.Refresh();
+            }
+            if (index == ToolEyedropper)
+            {
+                Point point = set_point(pic, e.Location);
+                if (point.X < 0 || point.Y < 0 || point.X >= bm.Width || point.Y >= bm.Height) return;
+                Color picked = bm.GetPixel(point.X, point.Y);
+                pic_color.BackColor = picked;
+                p.Color = picked;
+                new_color = picked;
             }
         }
 
