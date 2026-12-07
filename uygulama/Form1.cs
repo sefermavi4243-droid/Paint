@@ -247,13 +247,19 @@ namespace uygulama
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var sfd = new SaveFileDialog();
-            sfd.Filter = "Image(*.jpg)|*.jpg|(*.*|*.*";
-            if (sfd.ShowDialog() == DialogResult.OK)
+            using var sfd = new SaveFileDialog();
+            sfd.Filter = "PNG (*.png)|*.png|JPEG (*.jpg)|*.jpg|Bitmap (*.bmp)|*.bmp";
+            sfd.FileName = "cizim.png";
+            if (sfd.ShowDialog() != DialogResult.OK) return;
+
+            ImageFormat format = Path.GetExtension(sfd.FileName).ToLowerInvariant() switch
             {
-                Bitmap btm = bm.Clone(new Rectangle(0, 0, pic.Width, pic.Height), bm.PixelFormat);
-                btm.Save(sfd.FileName, ImageFormat.Jpeg);
-            }
+                ".jpg" or ".jpeg" => ImageFormat.Jpeg,
+                ".bmp" => ImageFormat.Bmp,
+                _ => ImageFormat.Png
+            };
+            using Bitmap btm = bm.Clone(new Rectangle(0, 0, bm.Width, bm.Height), bm.PixelFormat);
+            btm.Save(sfd.FileName, format);
         }
 
         private void button2_Click(object sender, EventArgs e)
