@@ -45,6 +45,7 @@ namespace uygulama
 
         private void pic_MouseDown(object sender, MouseEventArgs e)
         {
+            if (index > 0) SaveUndo();
             paint = true;
             py = e.Location;
             cX = e.X;
@@ -160,9 +161,47 @@ namespace uygulama
 
         private void btn_clear_Click(object sender, EventArgs e)
         {
+            SaveUndo();
             g.Clear(Color.White);
             pic.Image = bm;
+            pic.Refresh();
             index = 0;
+        }
+
+        const int MaxUndo = 20;
+        readonly List<Bitmap> undo = new List<Bitmap>();
+
+        void SaveUndo()
+        {
+            undo.Add((Bitmap)bm.Clone());
+            if (undo.Count > MaxUndo)
+            {
+                undo[0].Dispose();
+                undo.RemoveAt(0);
+            }
+        }
+
+        void Undo()
+        {
+            if (undo.Count == 0) return;
+            Bitmap previous = undo[undo.Count - 1];
+            undo.RemoveAt(undo.Count - 1);
+            g.Dispose();
+            bm.Dispose();
+            bm = previous;
+            g = Graphics.FromImage(bm);
+            pic.Image = bm;
+            pic.Refresh();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Z))
+            {
+                Undo();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private void color_Click(object sender, EventArgs e)
